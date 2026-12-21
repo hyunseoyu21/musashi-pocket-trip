@@ -121,10 +121,10 @@ function render() {
   if (best) $('#read-pick').onclick = () => openDetail(best.id);
 
   $('#count').textContent = found.length + '곳 표시 · ' + info.label + ' 전체 ' + all.length + '곳';
-  $('#research-note').textContent = '직접 확인한 75곳(호텔 근처 28 · 무사시 고등학교 근처 14 · 신주쿠 근처 9 · 도쿄 원정 추천 24)에서 검색합니다. 카드에는 동네명·카테고리·가격대·영업시간·휴무일·결제·Google 평점(확인된 곳)을 표시했어요. 장소를 고르면 상세 설명과 이용 팁을 먼저 보여드리고, 지도는 상세 화면의 ‘구글 지도 열기’로 열 수 있습니다.';
+  $('#research-note').textContent = '직접 확인한 75곳(호텔 근처 28 · 무사시 고등학교 근처 14 · 신주쿠 근처 9 · 도쿄 원정 추천 24)에서 검색합니다. 카드에는 동네명·카테고리·소요 시간(편도)·가격대·영업시간·휴무일·결제·Google 평점(확인된 곳)을 표시했어요. 장소를 고르면 상세 설명과 이용 팁을 먼저 보여드리고, 지도는 상세 화면의 ‘구글 지도 열기’로 열 수 있습니다.';
 
   $('#cards').innerHTML = found.length
-    ? found.map(p => `<article class="card" id="card-${p.id}"><div class="card-top"><span class="badge"><b class="zone-tag">${escapeText(p.zone)}</b> · ${escapeText(p.category)} · ${escapeText(p.sub)}</span><button class="save" type="button" data-save="${p.id}" aria-label="${escapeText(p.name)} 저장" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id) ? '저장됨' : '저장'}</button></div><h3>${escapeText(p.name)}</h3><p class="jp" lang="ja">${escapeText(p.jp)}</p><p class="card-meta">${escapeText(metaLine(p, true))}</p><p class="card-point">${escapeText(p.point)}</p><dl class="card-facts"><div class="wide price-fact"><dt>가격대</dt><dd>${escapeText(p.price_range)}</dd></div><div class="wide"><dt>영업시간</dt><dd>${escapeText(p.hours)}</dd></div><div><dt>휴무일</dt><dd>${escapeText(p.closed)}</dd></div><div><dt>결제</dt><dd>${escapeText(p.payment)}</dd></div></dl><div class="actions"><button type="button" data-detail="${p.id}">상세 보기</button><a href="${escapeText(p.mapsUrl)}" target="_blank" rel="noopener">구글 지도 열기</a></div></article>`).join('')
+    ? found.map(p => `<article class="card" id="card-${p.id}"><div class="card-top"><span class="badge"><b class="zone-tag">${escapeText(p.zone)}</b> · ${escapeText(p.category)} · ${escapeText(p.sub)}</span><button class="save" type="button" data-save="${p.id}" aria-label="${escapeText(p.name)} 저장" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id) ? '저장됨' : '저장'}</button></div><h3>${escapeText(p.name)}</h3><p class="jp" lang="ja">${escapeText(p.jp)}</p><p class="card-time"><span class="time-label">⏱ 소요 시간</span><span class="time-value">${escapeText(p.travel)}</span><small class="time-note">편도</small></p><p class="card-meta">${escapeText(metaLine(p, true))}</p><p class="card-point">${escapeText(p.point)}</p><dl class="card-facts"><div class="wide price-fact"><dt>가격대</dt><dd>${escapeText(p.price_range)}</dd></div><div class="wide"><dt>영업시간</dt><dd>${escapeText(p.hours)}</dd></div><div><dt>휴무일</dt><dd>${escapeText(p.closed)}</dd></div><div><dt>결제</dt><dd>${escapeText(p.payment)}</dd></div></dl><div class="actions"><button type="button" data-detail="${p.id}">상세 보기</button><a href="${escapeText(p.mapsUrl)}" target="_blank" rel="noopener">구글 지도 열기</a></div></article>`).join('')
     : `<div class="empty"><h3>조건에 맞는 장소가 없어요.</h3><p>다른 검색어나 필터를 선택해 보세요. 현재 ${escapeText(info.label)}에는 ${all.length}곳이 있어요.</p></div>`;
 }
 
@@ -148,6 +148,7 @@ function openDetail(id) {
   const info = AREAS[p.area];
   const chips = [
     `<span class="chip chip-zone">${escapeText(p.zone)}</span>`,
+    `<span class="chip chip-time">⏱ 소요 시간 ${escapeText(p.travel)} · 편도</span>`,
     `<span class="chip">${escapeText(p.category)} · ${escapeText(p.sub)}</span>`,
     `<span class="chip chip-price">가격대 ${escapeText(p.price_range)}</span>`,
     p.rating ? `<span class="chip chip-rating">Google ★${p.rating} (${p.reviews.toLocaleString('ko-KR')}개)</span>` : '',
