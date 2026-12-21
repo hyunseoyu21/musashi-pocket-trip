@@ -27,6 +27,8 @@ PDF는 현재 사이트의 10·20·30·45·60·90분 코스, 장소 9곳, 기존
 
 [최신 PDF 보기](dist/musashi-guide.pdf)
 
-GitHub Pages 설정에서 현재 요금제는 이 비공개 저장소의 게시를 지원하지 않습니다. 저장소 About의 Website 링크에서 기존 Sites 웹사이트를 이용할 수 있습니다.
+[GitHub Pages 사이트 열기](https://hyunseoyu21.github.io/musashi-pocket-trip/)
+
+`main` 브랜치에 변경 사항을 저장하면 GitHub Actions가 `dist/`를 GitHub Pages에 자동 게시합니다. 기존 Sites 사이트는 별도로 유지됩니다.
 
 이 GitHub 복사본과 기존 Sites 사이트는 자동으로 동기화되지 않습니다.
