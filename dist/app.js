@@ -6,7 +6,7 @@ const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURI
 const AREAS = {
   hotel: {
     label: '호텔 근처',
-    intro: '호텔 메트로폴리탄 에드몬트 도쿄 주변 — 이이다바시·카구라자카·스이도바시·진보초를 호텔 도보권으로 돌아요. 구글 평점·영업시간은 2026-12-21 Google Maps 확인 기준이에요.'
+    intro: '호텔 메트로폴리탄 에드몬트 도쿄 주변 — 이이다바시·카구라자카·스이도바시·진보초·도쿄돔을 호텔 도보권으로 돌아요. 구글 평점·영업시간은 2026-12-21 Google Maps 확인 기준이에요.'
   },
   musashi: {
     label: '무사시 고등학교 근처',
@@ -121,7 +121,7 @@ function render() {
   if (best) $('#read-pick').onclick = () => openDetail(best.id);
 
   $('#count').textContent = found.length + '곳 표시 · ' + info.label + ' 전체 ' + all.length + '곳';
-  $('#research-note').textContent = '직접 확인한 75곳(호텔 근처 28 · 무사시 고등학교 근처 14 · 신주쿠 근처 9 · 도쿄 원정 추천 24)에서 검색합니다. 카드에는 동네명·카테고리·소요 시간(편도)·가격대·영업시간·휴무일·결제·Google 평점(확인된 곳)을 표시했어요. 장소를 고르면 상세 설명과 이용 팁을 먼저 보여드리고, 지도는 상세 화면의 ‘구글 지도 열기’로 열 수 있습니다.';
+  $('#research-note').textContent = '직접 확인한 78곳(호텔 근처 31 · 무사시 고등학교 근처 14 · 신주쿠 근처 9 · 도쿄 원정 추천 24)에서 검색합니다. 카드에는 동네명·카테고리·소요 시간(편도)·가격대·영업시간·휴무일·결제·Google 평점(확인된 곳)을 표시했어요. 장소를 고르면 상세 설명과 이용 팁을 먼저 보여드리고, 지도는 상세 화면의 ‘구글 지도 열기’로 열 수 있습니다.';
 
   $('#cards').innerHTML = found.length
     ? found.map(p => `<article class="card" id="card-${p.id}"><div class="card-top"><span class="badge"><b class="zone-tag">${escapeText(p.zone)}</b> · ${escapeText(p.category)} · ${escapeText(p.sub)}</span><button class="save" type="button" data-save="${p.id}" aria-label="${escapeText(p.name)} 저장" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id) ? '저장됨' : '저장'}</button></div><h3>${escapeText(p.name)}</h3><p class="jp" lang="ja">${escapeText(p.jp)}</p><p class="card-time"><span class="time-label">⏱ 소요 시간</span><span class="time-value">${escapeText(p.travel)}</span><small class="time-note">편도</small></p><p class="card-meta">${escapeText(metaLine(p, true))}</p><p class="card-point">${escapeText(p.point)}</p><dl class="card-facts"><div class="wide price-fact"><dt>가격대</dt><dd>${escapeText(p.price_range)}</dd></div><div class="wide"><dt>영업시간</dt><dd>${escapeText(p.hours)}</dd></div><div><dt>휴무일</dt><dd>${escapeText(p.closed)}</dd></div><div><dt>결제</dt><dd>${escapeText(p.payment)}</dd></div></dl><div class="actions"><button type="button" data-detail="${p.id}">상세 보기</button><a href="${escapeText(p.mapsUrl)}" target="_blank" rel="noopener">구글 지도 열기</a></div></article>`).join('')
