@@ -4,6 +4,7 @@ const hotel = 'ホテルメトロポリタンエドモント 東京都千代田�
 const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
 const AREAS = {
+  creators: { label: '학교 출발 · 크리에이터 추천', intro: '도쿄 네모와 토요일의 도쿄가 소개한 세 곳이에요. 학교에서 전철이나 버스로 이동하며, 예상 시간에는 식사 대기를 포함하지 않았어요.' },
   hotel: {
     label: '호텔 근처',
     intro: '호텔 메트로폴리탄 에드몬트 도쿄 주변 — 이이다바시·카구라자카·스이도바시·진보초·도쿄돔을 호텔 도보권으로 돌아요. 구글 평점·영업시간은 2026-12-21 Google Maps 확인 기준이에요.'
@@ -106,7 +107,7 @@ function render() {
   const savedOnly = $('#saved').checked;
 
   const found = all.filter(p => {
-    const hay = [p.name, p.jp, p.category, p.sub, p.zone, p.point, p.address, (p.menu || []).join(' '), (p.tips || []).join(' '), p.payment, p.hours].join(' ').toLowerCase();
+    const hay = [p.creator, p.name, p.jp, p.category, p.sub, p.zone, p.point, p.address, (p.menu || []).join(' '), (p.tips || []).join(' '), p.payment, p.hours].join(' ').toLowerCase();
     return (!query || query.split(/\s+/).every(q => hay.includes(q)))
       && (area !== 'musashi' || p.total <= minutes)
       && (!category || p.category === category)
@@ -121,10 +122,10 @@ function render() {
   if (best) $('#read-pick').onclick = () => openDetail(best.id);
 
   $('#count').textContent = found.length + '곳 표시 · ' + info.label + ' 전체 ' + all.length + '곳';
-  $('#research-note').textContent = '직접 확인한 78곳(호텔 근처 31 · 무사시 고등학교 근처 14 · 신주쿠 근처 9 · 도쿄 원정 추천 24)에서 검색합니다. 카드에는 동네명·카테고리·소요 시간(편도)·가격대·영업시간·휴무일·결제·Google 평점(확인된 곳)을 표시했어요. 장소를 고르면 상세 설명과 이용 팁을 먼저 보여드리고, 지도는 상세 화면의 ‘구글 지도 열기’로 열 수 있습니다.';
+  $('#research-note').textContent = '81곳(호텔 근처 31 · 학교 도보 14 · 크리에이터 추천 3 · 신주쿠 9 · 도쿄 원정 24)에서 검색합니다. 카드에는 동네명·카테고리·소요 시간(편도)·가격대·영업시간·휴무일·결제·Google 평점(확인된 곳)을 표시했어요. 장소를 고르면 상세 설명과 이용 팁을 먼저 보여드리고, 지도는 상세 화면의 ‘구글 지도 열기’로 열 수 있습니다.';
 
   $('#cards').innerHTML = found.length
-    ? found.map(p => `<article class="card" id="card-${p.id}"><div class="card-top"><span class="badge"><b class="zone-tag">${escapeText(p.zone)}</b> · ${escapeText(p.category)} · ${escapeText(p.sub)}</span><button class="save" type="button" data-save="${p.id}" aria-label="${escapeText(p.name)} 저장" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id) ? '저장됨' : '저장'}</button></div><h3>${escapeText(p.name)}</h3><p class="jp" lang="ja">${escapeText(p.jp)}</p><p class="card-time"><span class="time-label">⏱ 소요 시간</span><span class="time-value">${escapeText(p.travel)}</span><small class="time-note">편도</small></p><p class="card-meta">${escapeText(metaLine(p, true))}</p><p class="card-point">${escapeText(p.point)}</p><dl class="card-facts"><div class="wide price-fact"><dt>가격대</dt><dd>${escapeText(p.price_range)}</dd></div><div class="wide"><dt>영업시간</dt><dd>${escapeText(p.hours)}</dd></div><div><dt>휴무일</dt><dd>${escapeText(p.closed)}</dd></div><div><dt>결제</dt><dd>${escapeText(p.payment)}</dd></div></dl><div class="actions"><button type="button" data-detail="${p.id}">상세 보기</button><a href="${escapeText(p.mapsUrl)}" target="_blank" rel="noopener">구글 지도 열기</a></div></article>`).join('')
+    ? found.map(p => `<article class="card" id="card-${p.id}"><div class="card-top"><span class="badge"><b class="zone-tag">${escapeText(p.zone)}</b> · ${escapeText(p.category)} · ${escapeText(p.sub)}</span><button class="save" type="button" data-save="${p.id}" aria-label="${escapeText(p.name)} 저장" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id) ? '저장됨' : '저장'}</button></div><h3>${escapeText(p.name)}</h3><p class="jp" lang="ja">${escapeText(p.jp)}</p><p class="card-time"><span class="time-label">⏱ 소요 시간</span><span class="time-value">${escapeText(p.travel)}</span><small class="time-note">편도</small></p><p class="card-meta">${escapeText(metaLine(p, true))}</p><p class="card-point">${escapeText(p.point)}</p>${p.creator ? `<p class="badge">${escapeText(p.creator)} 추천</p>` : ''}<dl class="card-facts"><div class="wide price-fact"><dt>가격대</dt><dd>${escapeText(p.price_range)}</dd></div><div class="wide"><dt>영업시간</dt><dd>${escapeText(p.hours)}</dd></div><div><dt>휴무일</dt><dd>${escapeText(p.closed)}</dd></div><div><dt>결제</dt><dd>${escapeText(p.payment)}</dd></div></dl><div class="actions"><button type="button" data-detail="${p.id}">상세 보기</button></div></article>`).join('')
     : `<div class="empty"><h3>조건에 맞는 장소가 없어요.</h3><p>다른 검색어나 필터를 선택해 보세요. 현재 ${escapeText(info.label)}에는 ${all.length}곳이 있어요.</p></div>`;
 }
 
@@ -160,7 +161,7 @@ function openDetail(id) {
 <div class="detail-columns"><div><h3>한 줄 포인트</h3><p class="detail-point">${escapeText(p.point)}</p><h3>${escapeText(p.menuTitle || '추천 메뉴·볼거리')}</h3><ul class="detail-list">${(p.menu || []).map(t => `<li>${escapeText(t)}</li>`).join('')}</ul></div>
 <div class="visit-facts"><h3>가격대 · 영업시간 · 휴무일 · 결제</h3><dl class="detail-facts"><div><dt>가격대</dt><dd>${escapeText(p.price_range)}</dd></div><div><dt>영업시간</dt><dd>${escapeText(p.hours)}</dd></div><div><dt>휴무일</dt><dd>${escapeText(p.closed)}</dd></div><div><dt>결제</dt><dd>${escapeText(p.payment)}</dd></div></dl></div></div>
 <div class="detail-columns"><div><h3>이용 팁</h3><ul class="detail-list tips-list">${(p.tips || []).map(t => `<li>${escapeText(t)}</li>`).join('')}</ul></div>
-<div><h3>접근 · 위치</h3><p>${escapeText(p.access)}</p><p lang="ja">${escapeText(p.address)}</p><p class="verified">${escapeText(p.verified)}</p><div class="actions detail-actions"><a class="map-open" href="${escapeText(p.mapsUrl)}" target="_blank" rel="noopener">구글 지도 열기</a><button id="show-map" type="button" aria-expanded="false" aria-controls="detail-map">지도 미리보기</button></div></div></div>
+<div>${p.sources ? `<h3>${escapeText(p.creator)} 추천 근거</h3>${p.sources.map(([label,url]) => `<p><a href="${escapeText(url)}" target="_blank" rel="noopener">${escapeText(label)}</a></p>`).join('')}` : ''}<h3>접근 · 위치</h3><p>${escapeText(p.access)}</p><p lang="ja">${escapeText(p.address)}</p><p class="verified">${escapeText(p.verified)}</p><div class="actions detail-actions"><a class="map-open" href="${escapeText(p.mapsUrl)}" target="_blank" rel="noopener">구글 지도 열기</a><button id="show-map" type="button" aria-expanded="false" aria-controls="detail-map">지도 미리보기</button></div></div></div>
 <div id="detail-map" hidden></div>
 ${p.legacy ? legacyHtml(p) : ''}`;
 

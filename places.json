@@ -3050,5 +3050,142 @@
     "id": "ameyoko",
     "area": "tokyo",
     "travel": "호텔에서 전철 6분 + 도보 3분"
+  },
+  {
+    "id": "miharu",
+    "area": "creators",
+    "zone": "이케부쿠로",
+    "name": "미하루 이케부쿠로 본점",
+    "jp": "瞠 池袋本店",
+    "creator": "도쿄 네모",
+    "category": "식사",
+    "sub": "아부라소바",
+    "address": "東京都豊島区東池袋1-31-16",
+    "travel": "학교에서 전철·도보 약 25~40분 예상",
+    "access": "학교 → 에코다역 → 세이부 이케부쿠로선 각역정차 → 이케부쿠로역 동쪽 출구 → 도보",
+    "point": "네모는 닭기름과 간장 양념을 비벼 먹는 면을 소개했어요. 국물 없는 일본 면을 처음 먹어보는 친구와 점심 한 끼를 고른다면 이곳을 추천해요.",
+    "menuTitle": "추천 메뉴",
+    "menu": [
+      "히나이지도리 아부라소바",
+      "기본 아부라소바"
+    ],
+    "price_range": "기본 ¥1,050 · 닭기름 ¥1,080",
+    "budget": "기본 ¥1,050 · 닭기름 ¥1,080",
+    "hours": "11:00~22:00",
+    "closed": "방문일 점포 확인",
+    "payment": "현장 확인",
+    "tips": [
+      "학교 왕복과 식사에 2시간을 잡으세요. 역 안 이동과 점심 대기 시간이 변수예요.",
+      "먼저 면과 양념을 섞어 먹고, 중간에 라유를 조금씩 더하면 맛의 차이를 느낄 수 있어요."
+    ],
+    "sources": [
+      [
+        "네모가 쓴 아부라소바 방문기",
+        "https://bricksmagazine.co.kr/info/?bmode=view&idx=168669853"
+      ],
+      [
+        "점포 메뉴와 가격",
+        "https://www.miharu.tokyo/ikebukuro.html"
+      ]
+    ],
+    "verified": "추천 출처와 점포 자료는 아래 링크에서 확인할 수 있어요.",
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=%E6%AD%A6%E8%94%B5%E9%AB%98%E7%AD%89%E5%AD%A6%E6%A0%A1%E4%B8%AD%E5%AD%A6%E6%A0%A1%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%B7%B4%E9%A6%AC%E5%8C%BA%E8%B1%8A%E7%8E%89%E4%B8%8A1-26-1&destination=%E7%9E%A0%20%E6%B1%A0%E8%A2%8B%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1-31-16&travelmode=transit",
+    "query": "瞠 池袋本店 東京都豊島区東池袋1-31-16",
+    "featured": true
+  },
+  {
+    "id": "gokan",
+    "area": "creators",
+    "zone": "이케부쿠로",
+    "name": "재패니즈 라멘 고칸",
+    "jp": "Japanese Ramen 五感",
+    "creator": "도쿄 네모",
+    "category": "식사",
+    "sub": "예약제 쇼유라멘",
+    "address": "東京都豊島区東池袋2-57-2",
+    "travel": "학교에서 전철·도보 약 35~50분 예상",
+    "access": "학교 → 에코다역 → 세이부 이케부쿠로선 각역정차 → 이케부쿠로역 동쪽 출구 → 도보",
+    "point": "네모가 쇼유라멘을 먹으러 갈 만한 곳으로 소개한 8석 카운터 식당이에요. 이케부쿠로에서 라멘 한 그릇을 일정의 중심에 두고 싶은 날에 어울려요.",
+    "menuTitle": "추천 메뉴",
+    "menu": [
+      "쇼유라멘"
+    ],
+    "price_range": "식사 약 ¥2,000~2,999 · 예약 수수료 ¥390 별도",
+    "budget": "식사 약 ¥2,000~2,999 · 예약 수수료 ¥390 별도",
+    "hours": "수~일 11:30~15:00 · 예약표 우선",
+    "closed": "월·화 및 임시 휴무",
+    "payment": "현금만",
+    "tips": [
+      "반나절 일정에서 예약부터 확보하세요. 예약 시각 10분 전에 도착해야 하고 3명 이상은 좌석이 갈릴 수 있어요.",
+      "식권기용 1,000엔권을 준비하세요. 예약이 안 되면 같은 동네의 미하루가 대안이에요."
+    ],
+    "sources": [
+      [
+        "네모가 쓴 쇼유라멘 추천 칼럼",
+        "https://bricksmagazine.co.kr/info/?bmode=view&idx=161104940"
+      ],
+      [
+        "가게 예약 조건",
+        "https://www.tablecheck.com/ko/shops/ramen-gokan/reserve"
+      ],
+      [
+        "점포 정보와 이용 예산",
+        "https://tabelog.com/tokyo/A1305/A130501/13284009/"
+      ]
+    ],
+    "verified": "추천 출처와 점포 자료는 아래 링크에서 확인할 수 있어요.",
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=%E6%AD%A6%E8%94%B5%E9%AB%98%E7%AD%89%E5%AD%A6%E6%A0%A1%E4%B8%AD%E5%AD%A6%E6%A0%A1%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%B7%B4%E9%A6%AC%E5%8C%BA%E8%B1%8A%E7%8E%89%E4%B8%8A1-26-1&destination=Japanese%20Ramen%20%E4%BA%94%E6%84%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B2-57-2&travelmode=transit",
+    "query": "Japanese Ramen 五感 東京都豊島区東池袋2-57-2",
+    "featured": false
+  },
+  {
+    "id": "sanmarino",
+    "area": "creators",
+    "zone": "나카노",
+    "name": "카페 산마리노",
+    "jp": "カフェ サンマリノ",
+    "creator": "토요일의 도쿄",
+    "category": "카페",
+    "sub": "동네 킷사텐·양식",
+    "address": "東京都中野区新井1-11-8",
+    "travel": "학교에서 버스·도보 약 35~60분 예상",
+    "access": "학교 → 에코다역 정류장 → 나카노행 간토버스 → 나카노역 북쪽 출구에서 도보 약 8분",
+    "point": "토요일의 도쿄가 나카노 거리의 벚꽃을 볼 수 있는 동네 찻집으로 소개했어요. 2월 교류 일정이라면 양식 점심과 창가 휴식을 중심으로 잡으세요.",
+    "menuTitle": "추천 메뉴",
+    "menu": [
+      "구운 치즈 카레",
+      "커피 또는 당일 정식"
+    ],
+    "price_range": "식사 약 ¥1,000~1,999",
+    "budget": "식사 약 ¥1,000~1,999",
+    "hours": "11:00~18:00 안내 · 당일 확인",
+    "closed": "방문일 점포 확인",
+    "payment": "현금·일부 QR 결제",
+    "tips": [
+      "버스 배차와 정체를 고려해 왕복 3시간 정도를 계획하세요.",
+      "2024년 8월 방문자는 닭구이 정식에 밥과 돼지고기 된장국이 함께 나왔다고 기록했어요. 메뉴는 바뀔 수 있어요."
+    ],
+    "sources": [
+      [
+        "토요일의 도쿄 추천을 실은 데패뉴 인터뷰",
+        "https://dafanew.com/interview/?bmode=view&idx=19361598"
+      ],
+      [
+        "방문자의 식사 기록",
+        "https://bumuka.blog.jp/archives/34597101.html"
+      ],
+      [
+        "점포 안내·영업시간",
+        "https://tabelog.com/tokyo/A1319/A131902/13188252/"
+      ],
+      [
+        "에코다역~나카노역 버스 노선",
+        "https://mb.jorudan.co.jp/os/bus/1308/line/5301.html"
+      ]
+    ],
+    "verified": "추천 출처와 점포 자료는 아래 링크에서 확인할 수 있어요.",
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=%E6%AD%A6%E8%94%B5%E9%AB%98%E7%AD%89%E5%AD%A6%E6%A0%A1%E4%B8%AD%E5%AD%A6%E6%A0%A1%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%B7%B4%E9%A6%AC%E5%8C%BA%E8%B1%8A%E7%8E%89%E4%B8%8A1-26-1&destination=%E3%82%AB%E3%83%95%E3%82%A7%20%E3%82%B5%E3%83%B3%E3%83%9E%E3%83%AA%E3%83%8E%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E9%87%8E%E5%8C%BA%E6%96%B0%E4%BA%951-11-8&travelmode=transit",
+    "query": "カフェ サンマリノ 東京都中野区新井1-11-8",
+    "featured": false
   }
 ]
