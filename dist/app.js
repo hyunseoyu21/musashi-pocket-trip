@@ -62,7 +62,7 @@ function updateTabs() {
   document.querySelectorAll('[data-tab-count]').forEach(el => {
     el.textContent = String(areaPlaces(el.dataset.tabCount).length);
   });
-  $('#musashi-plans').hidden = state.area !== 'musashi';
+  $('#musashi-plans').hidden = false;
 }
 
 function updateCourse() {
