@@ -62,7 +62,7 @@ function updateTabs() {
 function updateCourse() {
   const v = state.minutes;
   document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plan === v)));
-  if (!$('#course')) return;
+  $('#course').hidden = !v;
   $('#course').innerHTML = v
     ? '<b>' + courses[v][0] + '</b><p>' + courses[v][1] + '</p>'
     : '<b>시간 버튼을 누르면 가능한 장소만 추려드려요.</b><p>각 장소는 한 곳만 다녀오는 코스예요. 총시간은 학교 출입문 출발·복귀 기준이고, 교실 이동과 출입 절차는 별도예요.</p>';
@@ -96,9 +96,7 @@ function render() {
   const info = AREAS[area];
   const all = areaPlaces(area);
   $('#area-intro').textContent = info.intro;
-  $('#musashi-plans').hidden = area !== 'musashi';
-  if (area === 'musashi') updateCourse();
-  else state.minutes = '';
+  updateCourse();
 
   const query = $('#search').value.trim().toLowerCase();
   const minutes = area === 'musashi' ? (Number(state.minutes) || Infinity) : Infinity;
@@ -234,14 +232,10 @@ document.querySelectorAll('[role=tab]').forEach((tab, i, tabs) => {
 document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
   const plan = b.dataset.plan;
   const same = state.minutes === plan;
-  $('#search').value = '';
-  $('#category').value = '';
-  $('#cash').checked = false;
-  $('#saved').checked = false;
+  reset();
+  state.area = 'musashi';
   state.minutes = same ? '' : plan;
-  closeDetail();
-  render();
-  $('#musashi-plans').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  findPlaces();
 }));
 
 function findPlaces() {
